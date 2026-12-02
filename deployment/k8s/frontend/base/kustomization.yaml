@@ -6,6 +6,8 @@ resources:
   - service-account.yaml
   - deployment.yaml
   - service.yaml
+  - vaultAuth.yaml
+  - vaultStaticSecret.yaml
 
 labels:
   - pairs:

@@ -4,12 +4,12 @@
 apiVersion: secrets.hashicorp.com/v1beta1
 kind: VaultAuth
 metadata:
-  name: nova-backend-vault-auth
+  name: nova-frontend-vault-auth
 spec:
   method: kubernetes
   mount: kubernetes
   kubernetes:
-    role: nova-backend-role
-    serviceAccount: nova-backend-sa
+    role: nova-frontend-role
+    serviceAccount: nova-frontend-sa
     audiences:
       - vault
