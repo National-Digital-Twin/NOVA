@@ -7,7 +7,7 @@ interface RuntimeConfig {
 
 let runtimeConfig: RuntimeConfig | undefined;
 
-export const getMaptilerApiKey = (): string => runtimeConfig?.MAPTILER_API_KEY || import.meta.env.VITE_MAPTILER_API_KEY || '';
+export const getMaptilerApiKey = (): string => runtimeConfig?.MAPTILER_API_KEY || import.meta.env.MAPTILER_API_KEY || '';
 
 export const loadRuntimeConfig = async (): Promise<void> => {
     if (import.meta.env.DEV) return;
@@ -30,6 +30,6 @@ export const loadRuntimeConfig = async (): Promise<void> => {
         runtimeConfig = { MAPTILER_API_KEY: config.MAPTILER_API_KEY };
     } catch (error) {
         // Vite preview serves static files without the Nginx runtime endpoint.
-        if (!import.meta.env.VITE_MAPTILER_API_KEY) throw error;
+        if (!import.meta.env.MAPTILER_API_KEY) throw error;
     }
 };

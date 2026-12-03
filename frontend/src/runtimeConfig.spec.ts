@@ -11,7 +11,7 @@ describe('runtime configuration', () => {
         fetchMock.mockReset();
         vi.stubGlobal('fetch', fetchMock);
         vi.stubEnv('DEV', false);
-        vi.stubEnv('VITE_MAPTILER_API_KEY', '');
+        vi.stubEnv('MAPTILER_API_KEY', '');
     });
 
     afterEach(() => {
@@ -20,7 +20,7 @@ describe('runtime configuration', () => {
     });
 
     it('uses the runtime key ahead of the build-time key for styles and terrain', async () => {
-        vi.stubEnv('VITE_MAPTILER_API_KEY', 'build-time-key');
+        vi.stubEnv('MAPTILER_API_KEY', 'build-time-key');
         const key = 'runtime+key&value';
         fetchMock.mockResolvedValue({ ok: true, json: async () => ({ MAPTILER_API_KEY: key }) });
         const { loadRuntimeConfig, getMaptilerApiKey } = await import('./runtimeConfig');
@@ -37,7 +37,7 @@ describe('runtime configuration', () => {
 
     it('uses the local key without fetching runtime configuration during development', async () => {
         vi.stubEnv('DEV', true);
-        vi.stubEnv('VITE_MAPTILER_API_KEY', 'local-key');
+        vi.stubEnv('MAPTILER_API_KEY', 'local-key');
         const { loadRuntimeConfig, getMaptilerApiKey } = await import('./runtimeConfig');
 
         await loadRuntimeConfig();
@@ -47,7 +47,7 @@ describe('runtime configuration', () => {
     });
 
     it('supports Vite preview when the runtime endpoint returns HTML', async () => {
-        vi.stubEnv('VITE_MAPTILER_API_KEY', 'preview-key');
+        vi.stubEnv('MAPTILER_API_KEY', 'preview-key');
         fetchMock.mockResolvedValue({
             ok: true,
             json: async () => {
