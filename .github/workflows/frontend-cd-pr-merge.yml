@@ -7,7 +7,7 @@ on:
   push:
     branches:
       - develop
-  pull:
+  pull_request:
     branches:
       - develop
   workflow_dispatch:
