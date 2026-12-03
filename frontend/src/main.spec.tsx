@@ -4,6 +4,9 @@
 import { screen, waitFor } from '@testing-library/react';
 import { act } from 'react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { loadRuntimeConfig } from './runtimeConfig';
+
+vi.mock('./runtimeConfig', () => ({ loadRuntimeConfig: vi.fn() }));
 
 vi.mock('./App', () => ({
     default: () => (
@@ -30,9 +33,23 @@ describe('main', () => {
         }
     });
 
-    it('renders the app with content', async () => {
+    it('waits for runtime configuration before rendering the app', async () => {
+        let resolveConfig!: () => void;
+        vi.mocked(loadRuntimeConfig).mockReturnValueOnce(
+            new Promise<void>((resolve) => {
+                resolveConfig = resolve;
+            })
+        );
+
         await act(async () => {
             await import('./main');
+        });
+
+        expect(loadRuntimeConfig).toHaveBeenCalledOnce();
+        expect(screen.queryByTestId('map')).not.toBeInTheDocument();
+
+        await act(async () => {
+            resolveConfig();
         });
 
         await waitFor(() => {

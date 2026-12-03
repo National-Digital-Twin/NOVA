@@ -2,8 +2,11 @@
 // © Crown Copyright 2026. This work has been developed by the National Digital Twin Programme and is legally attributed to the UK's Department for Business, Innovation, Science and Trade (BIST) as the governing entity.
 
 // src/types/map.spec.ts
+import { vi } from 'vitest';
 import { MAP_STYLES } from './map';
 import type { MapStyle } from './map';
+
+vi.mock('../runtimeConfig', () => ({ getMaptilerApiKey: () => 'test-maptiler-key' }));
 
 describe('map types', () => {
     it('defines all required map styles', () => {
@@ -14,7 +17,7 @@ describe('map types', () => {
     it('provides valid MapTiler style URLs', () => {
         for (const url of Object.values(MAP_STYLES)) {
             expect(url).toMatch(/^https:\/\/api\.maptiler\.com\/maps\//);
-            expect(url).toContain(`?key=${process.env.VITE_MAPTILER_API_KEY}`);
+            expect(new URL(url).searchParams.get('key')).toBe('test-maptiler-key');
         }
     });
 
