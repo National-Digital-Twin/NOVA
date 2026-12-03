@@ -22,11 +22,14 @@ spec:
     spec:
       serviceAccountName: nova-frontend-sa
       containers:
-        - image: nova-frontend-image:template
+        - name: frontend
+          image: nova-frontend-image:template
           env:
             - name: IMAGE_DIGEST
               value: "none"
-          name: frontend
+          envFrom:
+            - secretRef:
+                name: nova-frontend-secrets       
           resources:
             limits:
               memory: "1Gi"

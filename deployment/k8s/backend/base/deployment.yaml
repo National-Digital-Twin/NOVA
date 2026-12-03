@@ -22,9 +22,7 @@ spec:
       containers:
         - envFrom:
             - configMapRef:
-                name: nova-backend-configs
-            - secretRef:
-                name: nova-backend-secrets
+                name: nova-backend-configs        
           name: nova-backend
           image: nova-backend-image:template
           resources:
