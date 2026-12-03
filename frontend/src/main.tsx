@@ -3,10 +3,20 @@
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
+import { loadRuntimeConfig } from './runtimeConfig';
 
-createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-        <App />
-    </StrictMode>
-);
+const bootstrap = async () => {
+    await loadRuntimeConfig();
+    const { default: App } = await import('./App.tsx');
+
+    createRoot(document.getElementById('root')!).render(
+        <StrictMode>
+            <App />
+        </StrictMode>
+    );
+};
+
+void bootstrap().catch((error: unknown) => {
+    console.error('Unable to start NOVA:', error);
+    document.getElementById('root')!.textContent = 'Unable to load application configuration. Please try again later.';
+});
