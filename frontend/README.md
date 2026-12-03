@@ -19,7 +19,7 @@ This is a React + Vite application featuring a full-screen 3D map powered by Map
     ```
 3. Create an `.env.local` file in the root of the frontend directory for your access tokens:
     ```
-    VITE_MAPTILER_API_KEY=your_maptiler_access_token
+    MAPTILER_API_KEY=your_maptiler_access_token
     ```
 
 ## Getting a Maptiler Access Token
