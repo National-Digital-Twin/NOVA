@@ -7,6 +7,9 @@ on:
   push:
     branches:
       - develop
+  pull:
+    branches:
+      - develop
   workflow_dispatch:
     inputs:
       major:
