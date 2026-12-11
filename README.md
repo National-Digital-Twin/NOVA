@@ -44,7 +44,7 @@ npm install
 ### 2. Configure environment
 - Frontend requires a MapTiler token:
   - Create frontend/.env.local with:
-    - `VITE_MAPTILER_API_KEY=<your_maptiler_access_token>`
+    - `MAPTILER_API_KEY=<your_maptiler_access_token>`
 - Backend optional variables (api/src/config/env.ts):
   - `PORT` (default: 3000)
   - `IDENTITY_API_URL` (default: http://localhost:3001)

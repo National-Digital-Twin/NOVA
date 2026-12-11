@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // © Crown Copyright 2026. This work has been developed by the National Digital Twin Programme and is legally attributed to the UK's Department for Business, Innovation, Science and Trade (BIST) as the governing entity.
 
-export const MAPTILER_TOKEN = import.meta.env.VITE_MAPTILER_API_KEY;
+import { getMaptilerApiKey } from '../runtimeConfig';
+
+export const MAPTILER_TOKEN = encodeURIComponent(getMaptilerApiKey());
 
 export type MapStyle = 'basic' | 'osm' | 'hybrid' | 'bright' | 'satellite';
 
